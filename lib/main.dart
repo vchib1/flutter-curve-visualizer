@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_curve_visualizer/views/widgets/graph/graph_settings_provider.dart';
 import 'package:flutter_curve_visualizer/views/widgets/screen_mode.dart';
 import 'package:flutter_curve_visualizer/utils/theme/theme.dart';
 import 'package:provider/provider.dart';
@@ -16,9 +17,13 @@ Future<void> main() async {
   runApp(
     MultiProvider(
       providers: [
+        ChangeNotifierProvider(
+          create: (context) => GraphSettingsProvider(pref: pref),
+        ),
         ChangeNotifierProvider(create: (context) => ThemeProvider(pref: pref)),
         ChangeNotifierProvider(
-            create: (context) => AnimatedBoxesProvider(pref: pref)),
+          create: (context) => AnimatedBoxesProvider(pref: pref),
+        ),
       ],
       child: const MyApp(),
     ),

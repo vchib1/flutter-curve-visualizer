@@ -137,6 +137,8 @@ class GraphPainter extends CustomPainter {
 
   // Draws the preview curve
   void _drawCurveBg(Canvas canvas, List<double> points, Size size) {
+    if (!settings.enableCurveOutline) return;
+
     Paint curvePaint = Paint()
       ..color = config.curveOutlineColor
       ..strokeCap = StrokeCap.round

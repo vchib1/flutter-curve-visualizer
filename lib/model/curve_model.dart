@@ -5,24 +5,22 @@ class CurveModel extends Equatable {
   final Curve curve;
   final String code;
   final String name;
-  final bool isCustom;
 
   const CurveModel({
     required this.curve,
     required this.code,
     required this.name,
-    this.isCustom = false,
   });
 
   @override
-  List<Object?> get props => [isCustom, name];
+  List<Object?> get props => [name];
 
   static Map<String, List<CurveModel>> get list => {
-        'ease': easeCurves,
-        'bounces': bounceCurves,
-        'elastics': elasticCurves,
-        'others': otherCurves,
-      };
+    'ease': easeCurves,
+    'bounces': bounceCurves,
+    'elastics': elasticCurves,
+    'others': otherCurves,
+  };
 
   CurveModel copyWith({
     Curve? curve,
@@ -34,123 +32,179 @@ class CurveModel extends Equatable {
       curve: curve ?? this.curve,
       code: code ?? this.code,
       name: name ?? this.name,
-      isCustom: isCustom ?? this.isCustom,
+    );
+  }
+
+  Map<String, dynamic> toMap() => {'code': code};
+
+  factory CurveModel.fromMap(Map<String, dynamic> map) {
+    final code = map['code'] as String;
+
+    final curveModel = allCurves.where((item) => item.code == code).first;
+
+    return CurveModel(
+      curve: curveModel.curve,
+      code: curveModel.code,
+      name: curveModel.name,
     );
   }
 }
+
+final allCurves = [
+  ...easeCurves,
+  ...bounceCurves,
+  ...elasticCurves,
+  ...otherCurves,
+];
 
 final easeCurves = [
   CurveModel(curve: Curves.ease, code: "Curves.ease", name: "ease"),
   CurveModel(curve: Curves.easeIn, code: "Curves.easeIn", name: "easeIn"),
   CurveModel(
-      curve: Curves.easeInToLinear,
-      code: "Curves.easeInToLinear",
-      name: "easeInToLinear"),
+    curve: Curves.easeInToLinear,
+    code: "Curves.easeInToLinear",
+    name: "easeInToLinear",
+  ),
   CurveModel(
-      curve: Curves.easeInSine, code: "Curves.easeInSine", name: "easeInSine"),
+    curve: Curves.easeInSine,
+    code: "Curves.easeInSine",
+    name: "easeInSine",
+  ),
   CurveModel(
-      curve: Curves.easeInQuad, code: "Curves.easeInQuad", name: "easeInQuad"),
+    curve: Curves.easeInQuad,
+    code: "Curves.easeInQuad",
+    name: "easeInQuad",
+  ),
   CurveModel(
-      curve: Curves.easeInCubic,
-      code: "Curves.easeInCubic",
-      name: "easeInCubic"),
+    curve: Curves.easeInCubic,
+    code: "Curves.easeInCubic",
+    name: "easeInCubic",
+  ),
   CurveModel(
-      curve: Curves.easeInQuart,
-      code: "Curves.easeInQuart",
-      name: "easeInQuart"),
+    curve: Curves.easeInQuart,
+    code: "Curves.easeInQuart",
+    name: "easeInQuart",
+  ),
   CurveModel(
-      curve: Curves.easeInQuint,
-      code: "Curves.easeInQuint",
-      name: "easeInQuint"),
+    curve: Curves.easeInQuint,
+    code: "Curves.easeInQuint",
+    name: "easeInQuint",
+  ),
   CurveModel(
-      curve: Curves.easeInExpo, code: "Curves.easeInExpo", name: "easeInExpo"),
+    curve: Curves.easeInExpo,
+    code: "Curves.easeInExpo",
+    name: "easeInExpo",
+  ),
   CurveModel(
-      curve: Curves.easeInCirc, code: "Curves.easeInCirc", name: "easeInCirc"),
+    curve: Curves.easeInCirc,
+    code: "Curves.easeInCirc",
+    name: "easeInCirc",
+  ),
   CurveModel(
-      curve: Curves.easeInBack, code: "Curves.easeInBack", name: "easeInBack"),
+    curve: Curves.easeInBack,
+    code: "Curves.easeInBack",
+    name: "easeInBack",
+  ),
   CurveModel(curve: Curves.easeOut, code: "Curves.easeOut", name: "easeOut"),
   CurveModel(
-      curve: Curves.linearToEaseOut,
-      code: "Curves.linearToEaseOut",
-      name: "linearToEaseOut"),
+    curve: Curves.linearToEaseOut,
+    code: "Curves.linearToEaseOut",
+    name: "linearToEaseOut",
+  ),
   CurveModel(
-      curve: Curves.easeOutSine,
-      code: "Curves.easeOutSine",
-      name: "easeOutSine"),
+    curve: Curves.easeOutSine,
+    code: "Curves.easeOutSine",
+    name: "easeOutSine",
+  ),
   CurveModel(
-      curve: Curves.easeOutQuad,
-      code: "Curves.easeOutQuad",
-      name: "easeOutQuad"),
+    curve: Curves.easeOutQuad,
+    code: "Curves.easeOutQuad",
+    name: "easeOutQuad",
+  ),
   CurveModel(
-      curve: Curves.easeOutCubic,
-      code: "Curves.easeOutCubic",
-      name: "easeOutCubic"),
+    curve: Curves.easeOutCubic,
+    code: "Curves.easeOutCubic",
+    name: "easeOutCubic",
+  ),
   CurveModel(
-      curve: Curves.easeOutQuart,
-      code: "Curves.easeOutQuart",
-      name: "easeOutQuart"),
+    curve: Curves.easeOutQuart,
+    code: "Curves.easeOutQuart",
+    name: "easeOutQuart",
+  ),
   CurveModel(
-      curve: Curves.easeOutQuint,
-      code: "Curves.easeOutQuint",
-      name: "easeOutQuint"),
+    curve: Curves.easeOutQuint,
+    code: "Curves.easeOutQuint",
+    name: "easeOutQuint",
+  ),
   CurveModel(
-      curve: Curves.easeOutExpo,
-      code: "Curves.easeOutExpo",
-      name: "easeOutExpo"),
+    curve: Curves.easeOutExpo,
+    code: "Curves.easeOutExpo",
+    name: "easeOutExpo",
+  ),
   CurveModel(
-      curve: Curves.easeOutCirc,
-      code: "Curves.easeOutCirc",
-      name: "easeOutCirc"),
+    curve: Curves.easeOutCirc,
+    code: "Curves.easeOutCirc",
+    name: "easeOutCirc",
+  ),
   CurveModel(
-      curve: Curves.easeOutBack,
-      code: "Curves.easeOutBack",
-      name: "easeOutBack"),
+    curve: Curves.easeOutBack,
+    code: "Curves.easeOutBack",
+    name: "easeOutBack",
+  ),
   CurveModel(
-      curve: Curves.easeInOut, code: "Curves.easeInOut", name: "easeInOut"),
+    curve: Curves.easeInOut,
+    code: "Curves.easeInOut",
+    name: "easeInOut",
+  ),
   CurveModel(
-      curve: Curves.easeInOutSine,
-      code: "Curves.easeInOutSine",
-      name: "easeInOutSine"),
+    curve: Curves.easeInOutSine,
+    code: "Curves.easeInOutSine",
+    name: "easeInOutSine",
+  ),
   CurveModel(
-      curve: Curves.easeInOutQuad,
-      code: "Curves.easeInOutQuad",
-      name: "easeInOutQuad"),
+    curve: Curves.easeInOutQuad,
+    code: "Curves.easeInOutQuad",
+    name: "easeInOutQuad",
+  ),
   CurveModel(
-      curve: Curves.easeInOutCubic,
-      code: "Curves.easeInOutCubic",
-      name: "easeInOutCubic"),
+    curve: Curves.easeInOutCubic,
+    code: "Curves.easeInOutCubic",
+    name: "easeInOutCubic",
+  ),
   CurveModel(
-      curve: Curves.easeInOutCubicEmphasized,
-      code: "Curves.easeInOutCubicEmphasized",
-      name: "easeInOutCubicEmphasized"),
+    curve: Curves.easeInOutCubicEmphasized,
+    code: "Curves.easeInOutCubicEmphasized",
+    name: "easeInOutCubicEmphasized",
+  ),
   CurveModel(
-      curve: Curves.easeInOutQuart,
-      code: "Curves.easeInOutQuart",
-      name: "easeInOutQuart"),
+    curve: Curves.easeInOutQuart,
+    code: "Curves.easeInOutQuart",
+    name: "easeInOutQuart",
+  ),
   CurveModel(
-      curve: Curves.easeInOutQuint,
-      code: "Curves.easeInOutQuint",
-      name: "easeInOutQuint"),
+    curve: Curves.easeInOutQuint,
+    code: "Curves.easeInOutQuint",
+    name: "easeInOutQuint",
+  ),
   CurveModel(
-      curve: Curves.easeInOutExpo,
-      code: "Curves.easeInOutExpo",
-      name: "easeInOutExpo"),
+    curve: Curves.easeInOutExpo,
+    code: "Curves.easeInOutExpo",
+    name: "easeInOutExpo",
+  ),
   CurveModel(
-      curve: Curves.easeInOutCirc,
-      code: "Curves.easeInOutCirc",
-      name: "easeInOutCirc"),
+    curve: Curves.easeInOutCirc,
+    code: "Curves.easeInOutCirc",
+    name: "easeInOutCirc",
+  ),
   CurveModel(
-      curve: Curves.easeInOutBack,
-      code: "Curves.easeInOutBack",
-      name: "easeInOutBack"),
+    curve: Curves.easeInOutBack,
+    code: "Curves.easeInOutBack",
+    name: "easeInOutBack",
+  ),
 ];
 
 final bounceCurves = [
-  CurveModel(
-    curve: Curves.bounceIn,
-    code: "Curves.bounceIn",
-    name: "bounceIn",
-  ),
+  CurveModel(curve: Curves.bounceIn, code: "Curves.bounceIn", name: "bounceIn"),
   CurveModel(
     curve: Curves.bounceOut,
     code: "Curves.bounceOut",
@@ -182,11 +236,7 @@ final elasticCurves = [
 ];
 
 final otherCurves = [
-  CurveModel(
-    curve: Curves.linear,
-    code: "Curves.linear",
-    name: "linear",
-  ),
+  CurveModel(curve: Curves.linear, code: "Curves.linear", name: "linear"),
   CurveModel(
     curve: Curves.decelerate,
     code: "Curves.decelerate",

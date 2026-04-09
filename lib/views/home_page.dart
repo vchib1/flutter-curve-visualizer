@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_curve_visualizer/model/curve_model.dart';
+import 'package:flutter_curve_visualizer/views/widgets/graph/graph_settings_provider.dart';
 import 'package:flutter_curve_visualizer/views/widgets/graph/graph_settings.dart';
 import 'package:flutter_curve_visualizer/views/widgets/screen_mode.dart';
 import 'package:flutter_curve_visualizer/views/widgets/appbar.dart';
@@ -26,19 +27,15 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
   late CurvedAnimation curveAnimation;
 
   late GraphSettings settings;
+  late GraphSettingsProvider settingsProvider;
 
   @override
   void initState() {
     super.initState();
 
-    settings = GraphSettings(
-      selectedCategory: CurveModel.list.keys.first,
-      selectedCurve: CurveModel.list.values.first.first,
-      enableAxisLines: true,
-      enableCurveOutline: true,
-      enableValueVerticalLine: true,
-      animationTime: 2,
-    );
+    settingsProvider = context.read<GraphSettingsProvider>();
+
+    settings = settingsProvider.load();
 
     playPauseController = AnimationController(
       vsync: this,
@@ -74,6 +71,8 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
       );
       curveAnimation.curve = settings.selectedCurve.curve;
     });
+
+    settingsProvider.save(settings);
   }
 
   void updateCurve(CurveModel? curve) {
@@ -83,6 +82,8 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
       settings = settings.copyWith(selectedCurve: curve);
       curveAnimation.curve = curve.curve;
     });
+
+    settingsProvider.save(settings);
   }
 
   void updateAnimationTime(double seconds) {
@@ -104,6 +105,8 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
 
       playPauseController.forward();
     });
+
+    settingsProvider.save(settings);
   }
 
   void playPauseAnimation() {
@@ -118,6 +121,20 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
       }
       playPauseController.forward();
     }
+  }
+
+  void enableAxisLine(bool value) {
+    setState(() {
+      settings = settings.copyWith(enableAxisLines: value);
+    });
+    settingsProvider.save(settings);
+  }
+
+  void enableCurveOutLine(bool value) {
+    setState(() {
+      settings = settings.copyWith(enableCurveOutline: value);
+    });
+    settingsProvider.save(settings);
   }
 
   @override
@@ -207,13 +224,17 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
           // Disable/Enable Axis
           CustomSwitch(
             title: "Axis Lines",
-            subtitle: "Enable/Disable axis lines on the graph",
+            subtitle: "allow axis lines on the graph",
             value: settings.enableAxisLines,
-            onChanged: (value) {
-              setState(() {
-                settings = settings.copyWith(enableAxisLines: value);
-              });
-            },
+            onChanged: enableAxisLine,
+          ),
+
+          // Disable/Enable Curve Outline
+          CustomSwitch(
+            title: "Curve Outline",
+            subtitle: "allow outline of the curve",
+            value: settings.enableCurveOutline,
+            onChanged: enableCurveOutLine,
           ),
         ],
       ),

@@ -17,6 +17,17 @@ class GraphSettings {
     required this.animationTime,
   });
 
+  factory GraphSettings.init() {
+    return GraphSettings(
+      selectedCategory: CurveModel.list.keys.first,
+      selectedCurve: CurveModel.list.values.first.first,
+      enableAxisLines: true,
+      enableCurveOutline: true,
+      enableValueVerticalLine: true,
+      animationTime: 2,
+    );
+  }
+
   GraphSettings copyWith({
     String? selectedCategory,
     CurveModel? selectedCurve,
@@ -33,6 +44,30 @@ class GraphSettings {
       enableValueVerticalLine:
           enableValueVerticalLine ?? this.enableValueVerticalLine,
       animationTime: animationTime ?? this.animationTime,
+    );
+  }
+
+  Map<String, dynamic> toMap() {
+    return {
+      'selectedCategory': selectedCategory,
+      'selectedCurve': selectedCurve.toMap(),
+      'enableAxisLines': enableAxisLines,
+      'enableCurveOutline': enableCurveOutline,
+      'enableValueVerticalLine': enableValueVerticalLine,
+      'animationTime': animationTime,
+    };
+  }
+
+  factory GraphSettings.fromMap(Map<String, dynamic> map) {
+    return GraphSettings(
+      selectedCategory: map['selectedCategory'] as String,
+      selectedCurve: CurveModel.fromMap(
+        map['selectedCurve'] as Map<String, dynamic>,
+      ),
+      enableAxisLines: map['enableAxisLines'],
+      enableCurveOutline: map['enableCurveOutline'],
+      enableValueVerticalLine: map['enableValueVerticalLine'],
+      animationTime: map['animationTime'] as int,
     );
   }
 }
