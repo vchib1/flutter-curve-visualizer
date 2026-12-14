@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CustomSwitch extends StatelessWidget {
   final String title;
@@ -16,7 +16,7 @@ class CustomSwitch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final borderRadius = BorderRadius.circular(10);
+    //final borderRadius = BorderRadius.circular(10);
 
     return SwitchListTile(
       title: Text(title),

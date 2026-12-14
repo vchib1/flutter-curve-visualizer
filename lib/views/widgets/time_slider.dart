@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TimeSlider extends StatelessWidget {
   const TimeSlider({super.key, required this.animationTime, this.onChanged});

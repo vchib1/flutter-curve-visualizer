@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_curve_visualizer/utils/theme/theme_provider.dart';
 import 'package:flutter_curve_visualizer/views/widgets/screen_mode.dart';
@@ -57,7 +57,7 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
             child: Consumer<ThemeProvider>(
               builder: (context, value, child) {
                 return LightDarkThemeToggle(
-                  themeIconType: ThemeIconType.expand,
+                  themeIconType: ThemeIconType.innerMoon,
                   duration: 350.milliseconds,
                   reverseDuration: 350.milliseconds,
                   value: value.getThemeMode() == ThemeMode.dark,

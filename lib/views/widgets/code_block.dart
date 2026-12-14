@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_curve_visualizer/views/widgets/screen_mode.dart';
 
@@ -27,7 +27,7 @@ class CodeBlock extends StatelessWidget {
       ScreenMode.web => Theme.of(context).textTheme.bodyLarge,
     };
 
-    final double spacing = mode.isMobile ? 5 : 10;
+    //final double spacing = mode.isMobile ? 5 : 10;
 
     final double radius = mode.isMobile ? 3 : 5;
 
